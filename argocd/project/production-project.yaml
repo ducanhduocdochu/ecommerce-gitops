@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: ecom-production
+  namespace: argocd
+spec:
+  description: E-Commerce PRODUCTION Project (GitOps)
+
+  destinations:
+    - namespace: ecom-production
+      server: https://kubernetes.default.svc
+    - namespace: vault-production
+      server: https://kubernetes.default.svc
+    - namespace: external-secrets
+      server: https://kubernetes.default.svc
+
+  sourceRepos:
+    - git@gitlab.com:<GROUP>/<REPO>.git
+    - https://helm.releases.hashicorp.com
+    - https://charts.external-secrets.io
+    - oci://harbor.company.local/ecommerce-charts
+
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"

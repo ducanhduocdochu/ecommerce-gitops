@@ -1,0 +1,19 @@
+auth:
+  enabled: true
+  password: "" # KHÔNG để plaintext ở đây (xem note bên dưới)
+
+architecture: standalone
+
+master:
+  persistence:
+    enabled: true
+    size: 5Gi
+    storageClass: ""
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 400m
+      memory: 512Mi

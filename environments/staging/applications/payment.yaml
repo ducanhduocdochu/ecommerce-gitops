@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: payment-staging
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "31"
+spec:
+  project: ecom-staging
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ecom-staging
+
+  sources:
+    - repoURL: oci://harbor.company.local/ecommerce-charts
+      chart: payment
+      targetRevision: 1.0.0-rc.1
+    - repoURL: git@gitlab.com:<GROUP>/<REPO>.git
+      targetRevision: main
+      ref: values
+
+  source:
+    repoURL: oci://harbor.company.local/ecommerce-charts
+    chart: payment
+    targetRevision: 1.0.0-rc.1
+    helm:
+      valueFiles:
+        - $values/environments/staging/values/payment.yaml
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

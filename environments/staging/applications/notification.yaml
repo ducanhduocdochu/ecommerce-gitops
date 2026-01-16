@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: notification-staging
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "40"
+spec:
+  project: ecom-staging
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ecom-staging
+
+  sources:
+    - repoURL: oci://harbor.company.local/ecommerce-charts
+      chart: notification
+      targetRevision: 1.0.0-rc.1
+    - repoURL: git@gitlab.com:<GROUP>/<REPO>.git
+      targetRevision: main
+      ref: values
+
+  source:
+    repoURL: oci://harbor.company.local/ecommerce-charts
+    chart: notification
+    targetRevision: 1.0.0-rc.1
+    helm:
+      valueFiles:
+        - $values/environments/staging/values/notification.yaml
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

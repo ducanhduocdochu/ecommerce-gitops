@@ -1,0 +1,57 @@
+global:
+  enabled: true
+
+ui:
+  enabled: true
+
+server:
+  enabled: true
+
+  # chạy HA 3 replicas
+  ha:
+    enabled: true
+    replicas: 3
+
+    raft:
+      enabled: true
+      setNodeId: true
+
+      config: |
+        ui = true
+
+        listener "tcp" {
+          address = "0.0.0.0:8200"
+          cluster_address = "0.0.0.0:8201"
+          tls_disable = 1
+        }
+
+        storage "raft" {
+          path = "/vault/data"
+        }
+
+        service_registration "kubernetes" {}
+
+  # PVC bắt buộc để raft lưu dữ liệu
+  dataStorage:
+    enabled: true
+    size: 10Gi
+    mountPath: "/vault/data"
+    storageClass: "" # để trống dùng default storageclass
+
+  resources:
+    requests:
+      cpu: 200m
+      memory: 256Mi
+    limits:
+      cpu: 800m
+      memory: 1Gi
+
+  # PDB để bảo vệ HA
+  disruptionBudget:
+    enabled: true
+    minAvailable: 2
+
+  readinessProbe:
+    enabled: true
+  livenessProbe:
+    enabled: true

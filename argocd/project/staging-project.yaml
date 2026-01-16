@@ -1,0 +1,45 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: ecom-staging
+  namespace: argocd
+spec:
+  description: E-Commerce STAGING Project (GitOps)
+
+  # Cho phép Argo deploy vào các namespace staging
+  destinations:
+    - namespace: ecom-staging
+      server: https://kubernetes.default.svc
+    - namespace: vault-staging
+      server: https://kubernetes.default.svc
+    - namespace: external-secrets
+      server: https://kubernetes.default.svc
+
+  # Nguồn được phép pull manifests/charts
+  sourceRepos:
+    # GitOps repo
+    - git@gitlab.com:<GROUP>/<REPO>.git
+
+    # Vault Helm chart repo
+    - https://helm.releases.hashicorp.com
+
+    # External Secrets chart repo
+    - https://charts.external-secrets.io
+
+    # Harbor Helm OCI registry (chart microservices)
+    - oci://harbor.company.local/ecommerce-charts
+
+  # Resource cluster-level được phép (namespace là cluster-scoped)
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+
+  # Các resource trong namespace cho phép deploy
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+
+  # (Optional) Chặn deploy sang namespace lạ
+  # namespaceResourceBlacklist:
+  #   - group: ""
+  #     kind: ResourceQuota

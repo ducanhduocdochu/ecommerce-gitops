@@ -1,0 +1,14 @@
+resources:
+  - ../namespace.yaml
+
+  - vault/namespace.yaml
+  - vault/application.yaml
+
+  - external-secrets/application.yaml
+  - eso-vault-config
+
+  - redis/namespace.yaml
+  - redis/application.yaml
+
+  - rabbitmq/namespace.yaml
+  - rabbitmq/application.yaml

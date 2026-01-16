@@ -1,0 +1,21 @@
+replicaCount: 1
+image:
+  repository: harbor.company.local/ecommerce/user-service
+  tag: "1.0.0-rc.1"
+
+service:
+  port: 80
+  targetPort: 8080
+
+env:
+  ASPNETCORE_ENVIRONMENT: "Staging"
+  RABBITMQ_HOST: "rabbitmq.rabbitmq-staging.svc.cluster.local"
+  RABBITMQ_PORT: "5672"
+  REDIS_HOST: "redis-master.redis-staging.svc.cluster.local"
+  REDIS_PORT: "6379"
+
+externalSecret:
+  enabled: true
+  secretStoreRef: "vault-store"
+  vaultPath: "ecom/staging/user"
+  targetSecretName: "user-secret"

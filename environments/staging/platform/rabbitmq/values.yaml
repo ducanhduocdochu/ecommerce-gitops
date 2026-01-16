@@ -1,0 +1,20 @@
+auth:
+  username: "admin"
+  password: "" # không để plaintext
+  erlangCookie: "" # không để plaintext
+
+persistence:
+  enabled: true
+  size: 10Gi
+  storageClass: ""
+
+resources:
+  requests:
+    cpu: 150m
+    memory: 256Mi
+  limits:
+    cpu: 800m
+    memory: 1Gi
+
+service:
+  type: ClusterIP

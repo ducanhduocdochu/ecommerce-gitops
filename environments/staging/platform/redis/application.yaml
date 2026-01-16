@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: redis-staging
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "4"
+spec:
+  project: ecom-staging
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: redis-staging
+
+  sources:
+    - repoURL: https://charts.bitnami.com/bitnami
+      chart: redis
+      targetRevision: 19.6.2
+    - repoURL: git@gitlab.com:<GROUP>/<REPO>.git
+      targetRevision: main
+      ref: values
+
+  source:
+    repoURL: https://charts.bitnami.com/bitnami
+    chart: redis
+    targetRevision: 19.6.2
+    helm:
+      valueFiles:
+        - $values/environments/staging/platform/redis/values.yaml
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ecom-staging-platform
+  namespace: argocd
+  labels:
+    env: staging
+    layer: platform
+spec:
+  project: ecom-staging
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+
+  source:
+    repoURL: git@gitlab.com:<GROUP>/<REPO>.git
+    targetRevision: main
+    path: environments/staging/platform
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
